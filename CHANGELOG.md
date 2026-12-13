@@ -1,3 +1,13 @@
+[Compare changes](https://github.com/stacksjs/ts-syntax-highlighter/compare/v0.2.21...v0.2.22)
+
+## ✨ Features
+
+- **grammars**: add stacktrace grammar with exception, frame, location, and vendor scopes ([4428140](https://github.com/stacksjs/ts-syntax-highlighter/commit/4428140)) _(by Chris)_
+
+## Contributors
+
+- _Chris_
+
 [Compare changes](https://github.com/stacksjs/ts-syntax-highlighter/compare/v0.2.20...v0.2.21)
 
 ## ✨ Features
