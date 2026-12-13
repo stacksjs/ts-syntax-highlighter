@@ -6,7 +6,7 @@ describe('Grammars', () => {
   describe('Language Loading', () => {
     it('should export all languages', () => {
       expect(languages).toBeDefined()
-      expect(languages.length).toBe(49) // All 49 supported languages
+      expect(languages.length).toBe(50) // All 50 supported languages
     })
 
     it('should get language by ID', () => {

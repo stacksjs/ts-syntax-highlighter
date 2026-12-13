@@ -39,6 +39,7 @@ import { rustGrammar } from './rust'
 import { scssGrammar } from './scss'
 import { solidityGrammar } from './solidity'
 import { sqlGrammar } from './sql'
+import { stacktraceGrammar } from './stacktrace'
 import { stxGrammar } from './stx'
 import { swiftGrammar } from './swift'
 import { terraformGrammar } from './terraform'
@@ -359,6 +360,13 @@ export const languages: Language[] = [
     grammar: logGrammar,
   },
   {
+    id: 'stacktrace',
+    name: 'Stacktrace',
+    aliases: ['stack', 'traceback'],
+    extensions: ['.stacktrace'],
+    grammar: stacktraceGrammar,
+  },
+  {
     id: 'nginx',
     name: 'Nginx',
     aliases: ['nginxconf'],
@@ -452,5 +460,6 @@ export * from './rust'
 export * from './scss'
 export * from './solidity'
 export * from './sql'
+export * from './stacktrace'
 export * from './stx'
 export * from './typescript'

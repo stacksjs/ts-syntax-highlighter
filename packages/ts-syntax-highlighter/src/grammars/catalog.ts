@@ -2,7 +2,7 @@
 //
 // Language metadata with no grammar attached, and one dynamic import each. A
 // consumer that only needs to know which language a file is, or that needs one
-// grammar, pays for one grammar rather than for all 49.
+// grammar, pays for one grammar rather than for all 50.
 //
 // `test/catalog.test.ts` asserts this agrees with the eager `languages`
 // array in both directions, so regenerating is enforced rather than remembered.
@@ -361,6 +361,14 @@ export const catalog: LanguageDescriptor[] = [
     extensions: ['.log'],
     scopeName: 'text.log',
     load: async () => (await import('./log')).logGrammar,
+  },
+  {
+    id: 'stacktrace',
+    name: 'Stacktrace',
+    aliases: ['stack', 'traceback'],
+    extensions: ['.stacktrace'],
+    scopeName: 'text.stacktrace',
+    load: async () => (await import('./stacktrace')).stacktraceGrammar,
   },
   {
     id: 'nginx',
