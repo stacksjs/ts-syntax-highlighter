@@ -248,6 +248,7 @@ interface Grammar {
   name: string
   scopeName: string
   keywords?: Record<string, string>
+  keywordsIgnoreCase?: boolean
   patterns: GrammarPattern[]
   repository?: Record<string, { patterns: GrammarPattern[] }>
 }
@@ -264,6 +265,7 @@ interface Grammar {
   - Used as the base scope for all tokens
 
 - **keywords** (`Record<string, string>`, optional): Keyword mappings for fast-path optimization
+- **keywordsIgnoreCase** (`boolean`, optional): Match keywords in any case, as SQL does. Default `false`
   - Key: keyword string (e.g., `'const'`, `'function'`)
   - Value: scope name (e.g., `'storage.type'`, `'keyword.control'`)
   - Used for O(1) keyword lookup instead of regex matching

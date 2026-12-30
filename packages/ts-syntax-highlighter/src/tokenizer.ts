@@ -456,6 +456,7 @@ export class Tokenizer {
   private static readonly TYPE_OPERATOR = 'operator'
   // Pre-computed keyword lookups for O(1) access
   private keywordSet: Set<string> | null = null
+  private keywordsIgnoreCase: boolean = false
   private keywordMap: Map<string, { scopes: string[], type: string }> = new Map()
   /**
    * The word-suffix rules, keyed by the character that triggers them, with the
@@ -556,10 +557,14 @@ export class Tokenizer {
       }
     }
 
+    this.keywordsIgnoreCase = this.grammar.keywordsIgnoreCase === true
+
     // Pre-compute keyword lookups with scopes and types
     if (this.grammar.keywords) {
-      this.keywordSet = new Set(Object.keys(this.grammar.keywords))
-      for (const [word, scopeName] of Object.entries(this.grammar.keywords)) {
+      const ignoreCase = this.keywordsIgnoreCase
+      this.keywordSet = new Set(Object.keys(this.grammar.keywords).map(word => ignoreCase ? word.toUpperCase() : word))
+      for (const [name, scopeName] of Object.entries(this.grammar.keywords)) {
+        const word = ignoreCase ? name.toUpperCase() : name
         if (typeof scopeName === 'string') {
           const scopes = [this.grammar.scopeName, scopeName]
           // Classified from the front of the scope, the same way every other
@@ -1018,8 +1023,9 @@ export class Tokenizer {
         const word = line.slice(offset, wordEnd)
 
         // Check if it's a keyword first (O(1) Map lookup with pre-computed scopes)
-        if (this.keywordSet && this.keywordSet.has(word)) {
-          const kwData = this.keywordMap.get(word)!
+        const keyword = this.keywordsIgnoreCase ? word.toUpperCase() : word
+        if (this.keywordSet && this.keywordSet.has(keyword)) {
+          const kwData = this.keywordMap.get(keyword)!
           return {
             token: {
               type: kwData.type,

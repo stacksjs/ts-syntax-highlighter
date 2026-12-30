@@ -3,6 +3,7 @@ import type { Grammar } from '../types'
 export const sqlGrammar: Grammar = {
   name: 'SQL',
   scopeName: 'source.sql',
+  keywordsIgnoreCase: true,
   keywords: {
     // DML
     SELECT: 'keyword.other.dml.sql',

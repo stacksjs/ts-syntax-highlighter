@@ -1,5 +1,6 @@
 import type { Token, TokenLine } from '../src/types'
 import { describe, expect, it } from 'bun:test'
+import { FastTokenizer } from '../src/fast-tokenizer'
 import { sqlGrammar } from '../src/grammars/sql'
 import { Tokenizer } from '../src/tokenizer'
 
@@ -13,6 +14,24 @@ describe('SQL Grammar', () => {
 
       expect(tokens).toBeDefined()
       expect(tokens.length).toBeGreaterThan(0)
+    })
+  })
+
+  describe('Keyword case', () => {
+    const typesOf = (code: string): [string, string][] => tokenizer.tokenize(code)[0]!.tokens
+      .filter(token => token.content.trim())
+      .map(token => [token.content.toUpperCase(), token.type])
+
+    it('colors a keyword the same in any case', () => {
+      const code = 'SELECT id, COUNT(*) FROM users WHERE active IS NOT NULL ORDER BY id'
+      expect(typesOf(code.toLowerCase())).toEqual(typesOf(code))
+      expect(typesOf('Select id From users')).toEqual(typesOf('SELECT id FROM users'))
+      expect(typesOf('select id')).toEqual([['SELECT', 'keyword'], ['ID', 'text']])
+    })
+
+    it('does so in the fast tokenizer too', () => {
+      const types = (code: string): string[] => new FastTokenizer(sqlGrammar).tokenize(code)[0]!.tokens.map(token => token.type)
+      expect(types('select id from users')).toEqual(types('SELECT id FROM users'))
     })
   })
 

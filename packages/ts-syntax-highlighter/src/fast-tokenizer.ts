@@ -120,6 +120,7 @@ export interface FastTokenizerOptions {
 
 export class FastTokenizer {
   private keywordSet: Set<string> | null = null
+  private keywordsIgnoreCase: boolean = false
   private isJsOrTs: boolean
   private isHtml: boolean
   private isCss: boolean
@@ -190,7 +191,8 @@ export class FastTokenizer {
 
     // Pre-build keyword set for O(1) lookups
     if (grammar.keywords) {
-      this.keywordSet = new Set(Object.keys(grammar.keywords))
+      this.keywordsIgnoreCase = grammar.keywordsIgnoreCase === true
+      this.keywordSet = new Set(Object.keys(grammar.keywords).map(word => this.keywordsIgnoreCase ? word.toUpperCase() : word))
     }
   }
 
@@ -449,7 +451,7 @@ export class FastTokenizer {
         }
 
         // Check keyword
-        const type = (this.keywordSet && this.keywordSet.has(word)) ? 'keyword' : 'text'
+        const type = (this.keywordSet && this.keywordSet.has(this.keywordsIgnoreCase ? word.toUpperCase() : word)) ? 'keyword' : 'text'
         tokens.push({ type, content: word })
         continue
       }

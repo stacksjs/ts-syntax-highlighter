@@ -49,6 +49,11 @@ export interface Grammar {
   injections?: Record<string, GrammarRule>
   keywords?: KeywordTable
   /**
+   * Whether a word is a keyword in any case, as in SQL, where `select` and
+   * `SELECT` are the same word. Off by default.
+   */
+  keywordsIgnoreCase?: boolean
+  /**
    * Whether the tokenizer's root-level character fast paths may run.
    *
    * On by default, and right for every source language: at the top level of C
