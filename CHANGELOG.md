@@ -1,3 +1,13 @@
+[Compare changes](https://github.com/stacksjs/ts-syntax-highlighter/compare/v0.2.22...v0.2.23)
+
+## 🐛 Bug Fixes
+
+- **sql**: color keywords in any case ([24cf6f1](https://github.com/stacksjs/ts-syntax-highlighter/commit/24cf6f1)) _(by Chris)_
+
+## Contributors
+
+- _Chris_
+
 [Compare changes](https://github.com/stacksjs/ts-syntax-highlighter/compare/v0.2.21...v0.2.22)
 
 ## ✨ Features
